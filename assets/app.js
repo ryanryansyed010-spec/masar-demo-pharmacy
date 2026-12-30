@@ -25,14 +25,14 @@
     rx: null
   }, window.SITE_CONFIG || {});
 
-  var LS_CART = "mmarket_cart_v1";
-  var LS_META = "mmarket_cart_meta_v1";
-  var LS_ORDER = "mmarket_order_v1";
-  var LS_CACHE = { books: "mmarket_cache_products_v1", settings: "mmarket_cache_settings_v1", offers: "mmarket_cache_offers_v1", orders: "mmarket_cache_orders_v1", coupons: "mmarket_cache_coupons_v1", picks: "mmarket_cache_picks_v1", shipping: "mmarket_cache_shipping_v1" };
-  var LS_FAV = "mmarket_favs_v1";
-  var LS_THEME = "mmarket_theme_v1";
-  var LS_COUPON = "mmarket_coupon_v1";
-  var LS_GOV = "mmarket_ship_gov_v1";
+  var LS_CART = "nph_cart_v1";
+  var LS_META = "nph_cart_meta_v1";
+  var LS_ORDER = "nph_order_v1";
+  var LS_CACHE = { books: "nph_cache_products_v1", settings: "nph_cache_settings_v1", offers: "nph_cache_offers_v1", orders: "nph_cache_orders_v1", coupons: "nph_cache_coupons_v1", picks: "nph_cache_picks_v1", shipping: "nph_cache_shipping_v1" };
+  var LS_FAV = "nph_favs_v1";
+  var LS_THEME = "nph_theme_v1";
+  var LS_COUPON = "nph_coupon_v1";
+  var LS_GOV = "nph_ship_gov_v1";
   var LS_FULFIL = "nph_fulfil_v1";
   var PAGE = 30;
 
@@ -2602,8 +2602,8 @@
   }
 
   /* ---------- خدمة الطلبات (Apps Script) ---------- */
-  var LS_LAST = "mmarket_last_order_v1";
-  var LS_MYORDERS = "masar_home_orders_v1";
+  var LS_LAST = "nph_last_order_v1";
+  var LS_MYORDERS = "nph_orders_v1";
 
   function localOrders() {
     try { return JSON.parse(localStorage.getItem(LS_MYORDERS) || "[]") || []; } catch (e) { return []; }
