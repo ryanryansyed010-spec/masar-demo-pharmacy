@@ -45,5 +45,13 @@ window.BOOKS = [
   {id:"f2", title:"لاصق جروح مقاوم للماء — ٢٠ لاصقة", author:"كلين ميد", category:"إسعافات أولية", price:15, desc:"جروح صغيرة وسحجات وخدوش.", available:true, icon:"aid", qty:50},
   {id:"f3", title:"مطهر للجروح — ١٢٠ مل", author:"ميديكو", category:"إسعافات أولية", price:40, desc:"تطهير الجروح والخدوش وتعقيم الأسطح.", available:true, icon:"aid", qty:28},
   {id:"f4", title:"كمامات طبية — ٥٠ قطعة", author:"كلين ميد", category:"إسعافات أولية", price:60, desc:"حماية من العدوى والغبار والزحمة.", available:true, icon:"aid", qty:20},
-  {id:"f5", title:"ميزان حرارة رقمي", author:"ميديكو", category:"إسعافات أولية", price:180, desc:"قياس حرارة الجسم بدقة من الفم أو تحت الإبط.", available:false, icon:"aid", qty:0}
+  {id:"f5", title:"ميزان حرارة رقمي", author:"ميديكو", category:"أجهزة ومنزل", price:180, desc:"قياس حرارة الجسم بدقة من الفم أو تحت الإبط أو الأذن.", available:true, icon:"device", qty:14},
+
+  // ===== أجهزة ومنزل =====
+  {id:"dv1", title:"جهاز قياس ضغط الدم الرقمي", author:"ميديكو", category:"أجهزة ومنزل", price:950, desc:"قياس الضغط والنبض في البيت، متابعة الضغط العالي والمنخفض.", available:true, icon:"device", qty:8},
+  {id:"dv2", title:"جهاز قياس السكر بالدم", author:"جلو كير", category:"أجهزة ومنزل", price:480, desc:"متابعة سكر الدم ومتابعة مريض السكري في البيت.", available:true, icon:"device", qty:11},
+  {id:"dv3", title:"شرائط قياس السكر — ٥٠ شريط", author:"جلو كير", category:"أجهزة ومنزل", price:190, desc:"شرائط تعويضية لجهاز قياس السكر.", available:true, icon:"device", qty:25},
+  {id:"dv4", title:"جهاز استنشاق (نيبيولايزر)", author:"إيرو ميد", category:"أجهزة ومنزل", price:650, desc:"جلسات استنشاق للربو والكحة والتهاب الشعب عند الكبار والأطفال.", available:true, icon:"device", qty:6},
+  {id:"dv5", title:"جهاز قياس نسبة الأكسجين", author:"إيرو ميد", category:"أجهزة ومنزل", price:320, desc:"قياس نسبة الأكسجين في الدم والنبض، لمتابعة ضيق النفس.", available:false, icon:"device", qty:0},
+  {id:"dv6", title:"كمادة حرارية للظهر والرقبة", author:"وورم كير", category:"أجهزة ومنزل", price:220, desc:"ألم الظهر والرقبة وتيبس العضلات، حرارة جاهزة للاستخدام.", available:true, icon:"device", qty:17}
 ];

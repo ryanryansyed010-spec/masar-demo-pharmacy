@@ -172,14 +172,11 @@
   }
 
   var PALETTE = [
-    ["#2f4858", "#1c2f3c"], ["#8a3a2a", "#5c2117"], ["#1f3b34", "#12251f"],
-    ["#3b2a4a", "#241833"], ["#a8663a", "#6d3d1c"], ["#23303f", "#111b25"],
-    ["#5a1f35", "#360f1e"], ["#2b2b2b", "#141414"], ["#0e4b4b", "#062c2c"],
-    ["#8c5a2b", "#5a3514"], ["#3d3a1c", "#23210e"], ["#a4443a", "#6e241d"],
-    ["#2f6b63", "#1a423d"], ["#4b2436", "#2b1220"], ["#7a3f52", "#4d2231"],
-    ["#33455c", "#1b2738"]
+    ["#eef6f1", "#e0efe7", "#0e7a63"], ["#eaf1f7", "#dbe8f3", "#1f5f8b"],
+    ["#f8f1e7", "#f0e3d2", "#8a5a1e"], ["#f3eef7", "#e8ddf1", "#5b4a9a"],
+    ["#fdeee9", "#f8dcd3", "#a8442a"], ["#eef4f7", "#dfeaf1", "#2a5f70"],
+    ["#f6eef1", "#efdde3", "#8a3550"], ["#eff3e9", "#e2ebd6", "#4f6b2c"]
   ];
-
   /* ---------- تحميل المنتجات ---------- */
   function localBooks() {
     return (window.BOOKS || []).map(function (b, i) {
@@ -917,22 +914,51 @@
 
 
   /* ---------- أيقونات الأقسام (SVG بدل الإيموجي) ---------- */
+  /* رسومات المنتجات: SVG بسيط بلون القسم — مفيش صور خارجية ولا صور مكسورة */
   var CAT_ICONS = {
-    pill: '<path d="M10.6 3.9a4.6 4.6 0 0 1 6.5 6.5l-6.7 6.7a4.6 4.6 0 0 1-6.5-6.5z"/><path d="M7.2 9.9l6.9 6.9"/>',
-    spray: '<rect x="7.5" y="9" width="8" height="11.5" rx="2.4"/><path d="M11.5 9V6.2M9 4.4h5"/><path d="M17.4 5.2l1.9-1M17.4 8.2h2.2"/>',
-    stomach: '<path d="M12 3.2c3 3.6 5.6 6.2 5.6 9.4A5.6 5.6 0 0 1 12 18.2a5.6 5.6 0 0 1-5.6-5.6C6.4 9.4 9 6.8 12 3.2Z"/>',
-    vitamin: '<circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M5.9 5.9 7.5 7.5M16.5 16.5l1.6 1.6M5.9 18.1 7.5 16.5M16.5 7.5l1.6-1.6"/>',
-    skin: '<path d="M9.2 3.6h5.6v2.6H9.2z"/><path d="M8.2 6.2h7.6l-.7 12.1a2 2 0 0 1-2 1.9h-2.2a2 2 0 0 1-2-1.9z"/>',
-    baby: '<path d="M10.2 3.4h3.6v2.2h-3.6z"/><path d="M9 5.6h6a2.1 2.1 0 0 1 2.1 2.1v11a2.1 2.1 0 0 1-2.1 2.1H9a2.1 2.1 0 0 1-2.1-2.1v-11A2.1 2.1 0 0 1 9 5.6z"/><path d="M8.6 10.8h6.8"/>',
-    aid: '<rect x="3.6" y="6.4" width="16.8" height="13.2" rx="2.6"/><path d="M12 10v6M9 13h6"/>'
+    pill: '<g transform="rotate(-28 24 21)"><rect x="7" y="13" width="34" height="16" rx="8" fill="#fff"/>' +
+      '<path d="M24 13h9a8 8 0 0 1 0 16h-9z" fill="currentColor"/>' +
+      '<rect x="7" y="13" width="34" height="16" rx="8" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.4"/></g>' +
+      '<circle cx="17" cy="37" r="5" fill="#fff"/><path d="M17 32.5v9" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/>',
+    spray: '<rect x="17" y="20" width="14" height="20" rx="4" fill="#fff"/>' +
+      '<rect x="17" y="20" width="14" height="20" rx="4" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="1.4"/>' +
+      '<rect x="20" y="14" width="8" height="6" rx="2" fill="currentColor"/>' +
+      '<path d="M24 14v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M28.5 9h4.5M28.5 12.5h7M28.5 16h4.5" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="20" y="27" width="8" height="9" rx="2" fill="currentColor" fill-opacity=".16"/>',
+    stomach: '<rect x="16" y="16" width="16" height="24" rx="4" fill="#fff"/>' +
+      '<rect x="16" y="16" width="16" height="24" rx="4" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="1.4"/>' +
+      '<rect x="19" y="11" width="10" height="5" rx="2" fill="currentColor"/>' +
+      '<rect x="20" y="24" width="8" height="12" rx="2" fill="currentColor" fill-opacity=".14"/>' +
+      '<path d="M24 27.5v5M21.5 30h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    vitamin: '<rect x="14" y="18" width="20" height="21" rx="5" fill="#fff"/>' +
+      '<rect x="14" y="18" width="20" height="21" rx="5" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="1.4"/>' +
+      '<rect x="16" y="11" width="16" height="7" rx="2.5" fill="currentColor"/>' +
+      '<circle cx="21" cy="27.5" r="2.4" fill="currentColor" fill-opacity=".5"/>' +
+      '<circle cx="27" cy="27.5" r="2.4" fill="currentColor" fill-opacity=".28"/>' +
+      '<circle cx="24" cy="33" r="2.4" fill="currentColor" fill-opacity=".38"/>',
+    skin: '<rect x="19" y="11" width="10" height="5" rx="2" fill="currentColor"/>' +
+      '<path d="M17.5 16h13l-1.4 19.4a3 3 0 0 1-3 2.8h-4.2a3 3 0 0 1-3-2.8z" fill="#fff" stroke="currentColor" stroke-opacity=".26" stroke-width="1.4"/>' +
+      '<rect x="20" y="24" width="8" height="9" rx="2" fill="currentColor" fill-opacity=".16"/>' +
+      '<path d="M22 28.5h4" stroke="currentColor" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>',
+    baby: '<path d="M24 9.5c2.4 0 3.7 1.7 3.7 3.6 0 1.4-.9 2.1-1.7 2.7h-4c-.8-.6-1.7-1.3-1.7-2.7 0-1.9 1.3-3.6 3.7-3.6z" fill="currentColor"/>' +
+      '<rect x="19" y="16" width="10" height="4" rx="1.6" fill="currentColor"/>' +
+      '<rect x="17" y="19" width="14" height="21" rx="5" fill="#fff" stroke="currentColor" stroke-opacity=".26" stroke-width="1.4"/>' +
+      '<rect x="20" y="25" width="8" height="11" rx="2" fill="currentColor" fill-opacity=".14"/>',
+    aid: '<rect x="10" y="16" width="28" height="20" rx="4" fill="#fff" stroke="currentColor" stroke-opacity=".26" stroke-width="1.4"/>' +
+      '<path d="M18.5 16v-2.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2V16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M21.6 21.6h4.8v4h4v4.8h-4v4h-4.8v-4h-4v-4.8h4z" fill="currentColor"/>',
+    device: '<rect x="12" y="13" width="24" height="23" rx="4.5" fill="#fff" stroke="currentColor" stroke-opacity=".26" stroke-width="1.4"/>' +
+      '<rect x="16.5" y="17.5" width="15" height="9" rx="2" fill="currentColor" fill-opacity=".16"/>' +
+      '<path d="M24 36v2.5a3 3 0 0 0 3 3h5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="19.5" cy="31" r="1.7" fill="currentColor"/><circle cx="25.5" cy="31" r="1.7" fill="currentColor" fill-opacity=".4"/>'
   };
 
   function iconHTML(ic) {
     var k = String(ic || "").replace(/^svg:/, "");
     if (CAT_ICONS[k]) {
-      return '<span class="cover-icon svgi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" ' +
-        'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
-        CAT_ICONS[k] + '</svg></span>';
+      return '<span class="cover-icon svgi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" ' +
+        'stroke-linejoin="round">' + CAT_ICONS[k] + '</svg></span>';
     }
     return ic ? '<span class="cover-icon" aria-hidden="true">' + esc(ic) + '</span>' : "";
   }
@@ -942,13 +968,11 @@
     if (b.image) {
       return '<div class="' + cls + '"><img src="' + esc(b.image) + '" alt="" loading="lazy"></div>';
     }
-    // كل منتج بياخد درجة لون من الباليتة حسب اسمه (نفس فكرة أغلفة مسار)
+    // لون هادي لكل منتج حسب اسمه + رسمة القسم
     var p = PALETTE[hashStr(b.title) % PALETTE.length];
-    return '<div class="' + cls + '" style="background:linear-gradient(155deg,' + p[0] + ',' + p[1] + ')">' +
+    return '<div class="' + cls + '" style="background:linear-gradient(158deg,' + p[0] + ',' + p[1] + ');color:' + p[2] + '">' +
       '<span class="cover-frame"></span>' +
       iconHTML(b.icon) +
-      '<span class="cover-title">' + esc(b.title) + '</span>' +
-      '<span class="cover-brand">' + esc(CFG.brand) + '</span>' +
       (b.available ? "" : '<span class="sold">غير متاح</span>') +
       '</div>';
   }
@@ -968,6 +992,7 @@
     return '<article class="card" data-card="' + esc(b.id) + '">' +
       '<div class="cover-wrap">' + coverHTML(b, "cover") + favBtnHTML(b) + shareBtnHTML(b) + '</div>' +
       '<div class="card-body">' +
+      (b.category ? '<p class="card-cat">' + esc(b.category) + '</p>' : "") +
       (discountActive(b) ? '<span class="flash-badge">فلاش سيل</span>' : "") +
       '<h3 class="card-title">' + esc(b.title) + '</h3>' +
       (b.author ? '<p class="card-author">' + esc(b.author) + '</p>' : "") +
@@ -1628,7 +1653,7 @@
     document.addEventListener("click", function (e) {
       var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-del],[data-cat],[data-offer-cat],[data-offer-i],[data-sheet-close]," +
         "[data-fav],[data-fav-filter],[data-share],[data-book],[data-book-close],[data-share-close],[data-share-act]," +
-        "[data-list],[data-list-close],[data-coupon-remove]");
+        "[data-list],[data-list-close],[data-coupon-remove],[data-card]");
       if (!t) { return; }
       if (t.hasAttribute("data-sheet-close")) { closeOffer(); return; }
       if (t.hasAttribute("data-book-close")) { closeBook(); return; }
@@ -1650,6 +1675,7 @@
       if (t.hasAttribute("data-share")) { e.preventDefault(); openShare(t.getAttribute("data-share")); return; }
       if (t.hasAttribute("data-share-act")) { doShareAct(t.getAttribute("data-share-act")); return; }
       if (t.hasAttribute("data-book")) { e.preventDefault(); openBook(t.getAttribute("data-book")); return; }
+      if (t.hasAttribute("data-card")) { e.preventDefault(); openBook(t.getAttribute("data-card")); return; }
       if (t.hasAttribute("data-offer-i")) {
         e.preventDefault();
         openOffer(parseInt(t.getAttribute("data-offer-i"), 10));
